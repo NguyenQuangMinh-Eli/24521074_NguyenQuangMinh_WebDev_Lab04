@@ -1,0 +1,18 @@
+{
+  "name": "uit-s3t-lab04-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UIT-S3T Lab 04 Homework Suite (HW1 Photo Gallery, HW2 Swipe Deck, HW3 Fair-Play Tribunal)",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "dev:backend": "npm --workspace=backend run dev",
+    "build": "npm --workspace=frontend run build",
+    "test:frontend": "npm --workspace=frontend run test",
+    "test:backend": "npm --workspace=backend run test",
+    "test": "npm run test:frontend && npm run test:backend"
+  }
+}
