@@ -151,9 +151,18 @@ Lab04/
 ### 3.6 HW3 WBS & Atomic Commit Plan
 | Step | Task | Stage | Atomic Commit Message |
 |---|---|---|---|
-| 3.1 | Backend dossier & appeal endpoints contract + Supertest fail tests | Contract → Fail Test | `test(hw3): add failing tests for dossier SLA and appeal submission API` |
-| 3.2 | Implement Express/Mongoose 8 tribunal dossier & appeal routes | Implement | `feat(hw3): implement Mongoose 8 Appeal model and tribunal API routes` |
-| 3.3 | `useAppealSlaTimer` zero-drift `visibilitychange` contract & Vitest fake-timer fail test | Contract → Fail Test | `test(hw3): add failing zero-drift tests for useAppealSlaTimer visibilitychange` |
-| 3.4 | Implement `useAppealSlaTimer` & `computeMatrix` disproportionality derived state | Implement | `feat(hw3): implement useAppealSlaTimer hook and disproportionality matrix` |
-| 3.5 | Multi-route `/dossier/:playerID` + Context Appeal Form fail tests & implementation | Fail Test → Implement | `feat(hw3): add FairPlayAppealPortal routes and synchronous AppealFormContext` |
-| 3.6 | Final accessibility, Lighthouse & AI Failure Audit completion | Refactor + Docs | `docs(audit): complete AI_FAILURE_AUDIT.md after HW1-HW3 verification` |
+| 3.1 | Multi-route `/dossier/:playerID` + Context Appeal Form + matrix + `useAppealSlaTimer` fail tests | Contract → Fail Test | `6349e43` — `test(hw3): add failing tests for FairPlayAppealPortal routes, context form, matrix, and SLA timer` |
+| 3.2 | Implement `FairPlayAppealPortal`, `DossierView`, `AppealFormContext`, `ShowData`, `useAppealSlaTimer` | Implement | `25cd3cf` — `feat(hw3): implement FairPlayAppealPortal, synchronous AppealFormContext, matrix, and zero-drift SLA timer` |
+| 3.3 | Mount HW2 & HW3 lazy routes in React Router v7 shell | Integrate | `460f5ef` — `feat(shell): mount HW2 SwipeDeck and HW3 FairPlayAppealPortal lazy routes` |
+| 3.4 | Finalize `AI_FAILURE_AUDIT.md` & `TASK_DECOMPOSITION.md` after verification | Audit + Docs | `docs(audit): finalize AI_FAILURE_AUDIT.md and TASK_DECOMPOSITION.md for Lab 04` |
+
+---
+
+## 4. Verification Snapshot (All Completed Homeworks)
+
+- **HW1 (`frontend/src/hw1-photo-gallery/`):** Complete — `PhotoGalleryLayout.test.jsx` (7/7 passed)
+- **HW2 Backend (`backend/src/hw2-swipe-deck/`):** Complete — `swipeApi.test.js` (5/5 passed)
+- **HW2 Frontend (`frontend/src/hw2-swipe-deck/`):** Complete — `SwipeDeck.test.jsx` (4/4 passed)
+- **HW3 (`frontend/src/hw3-fairplay-tribunal/`):** Complete — `FairPlayAppealPortal.test.jsx` (5/5 passed)
+- **Router Shell (`frontend/src/App.jsx`):** Complete — Lazy code splitting for HW1, HW2, and HW3 (`React.lazy` + `<Suspense>`)
+- **Governance:** `project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, `.env.example`, `.gitignore` verified.
