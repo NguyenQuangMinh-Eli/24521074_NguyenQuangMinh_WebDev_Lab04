@@ -1,0 +1,219 @@
+.swipe-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+}
+
+.swipe-shell:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+.swipe-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.swipe-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #be123c;
+}
+
+.swipe-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+}
+
+.swipe-metrics {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+}
+
+.swipe-metrics div {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.6rem;
+  background: #f1f5f9;
+  text-align: center;
+}
+
+.swipe-metrics dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.swipe-metrics dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.swipe-hint {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.swipe-notice {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.875rem;
+}
+
+.swipe-stage {
+  min-height: 360px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.swipe-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.swipe-card:active {
+  cursor: grabbing;
+}
+
+.swipe-card-banner {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #be123c, #4f46e5);
+}
+
+.swipe-card-body {
+  padding: 1.25rem;
+}
+
+.swipe-card-body h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.swipe-role {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.swipe-bio {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.swipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swipe-tags li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
+.swipe-empty {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 2px dashed #cbd5e1;
+  text-align: center;
+  color: #475569;
+}
+
+.swipe-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.swipe-btn {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swipe-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.swipe-btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.swipe-btn-pass {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+.swipe-btn-undo {
+  background: #f8fafc;
+  border-color: #64748b;
+  color: #334155;
+}
+
+.swipe-btn-super {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.swipe-btn-like {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #047857;
+}

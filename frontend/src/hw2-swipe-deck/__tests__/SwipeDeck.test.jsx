@@ -9,15 +9,22 @@ const TEST_PROFILES = [
   { _id: 'p3', name: 'Thu Trang', age: 20, role: 'UI/UX Designer', bio: 'WCAG 2.2 AA' },
 ];
 
+function firePointer(element, eventName, { clientX, clientY }) {
+  const event = new Event(eventName, { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'clientX', { value: clientX });
+  Object.defineProperty(event, 'clientY', { value: clientY });
+  fireEvent(element, event);
+}
+
 describe('HW2 Frontend — SwipeDeck (Hẹn Hò Nhưng Không Yêu)', () => {
   it('renders the top profile card with accessible icon-only action buttons', () => {
     render(<SwipeDeck profiles={TEST_PROFILES} />);
 
     expect(screen.getByRole('heading', { name: /minh anh/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /pass profile/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /like profile/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /super like profile/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /undo last swipe/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^pass profile$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^like profile$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^super like profile$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^undo last swipe$/i })).toBeDisabled();
     expect(screen.getByTestId('swipe-score')).toHaveTextContent('0');
   });
 
@@ -64,21 +71,21 @@ describe('HW2 Frontend — SwipeDeck (Hẹn Hò Nhưng Không Yêu)', () => {
     const card = screen.getByTestId('active-swipe-card');
 
     // Small drag (dx = 20) should be ignored
-    fireEvent.pointerDown(card, { clientX: 100, clientY: 100 });
-    fireEvent.pointerUp(card, { clientX: 120, clientY: 100 });
+    firePointer(card, 'pointerdown', { clientX: 100, clientY: 100 });
+    firePointer(card, 'pointerup', { clientX: 120, clientY: 100 });
     expect(screen.getByRole('heading', { name: /minh anh/i })).toBeInTheDocument();
     expect(onSwipe).not.toHaveBeenCalled();
 
     // Right swipe (dx = 80 > 50) => LIKE (+10)
-    fireEvent.pointerDown(card, { clientX: 100, clientY: 100 });
-    fireEvent.pointerUp(card, { clientX: 180, clientY: 105 });
+    firePointer(card, 'pointerdown', { clientX: 100, clientY: 100 });
+    firePointer(card, 'pointerup', { clientX: 180, clientY: 105 });
     expect(screen.getByTestId('swipe-score')).toHaveTextContent('10');
     expect(screen.getByRole('heading', { name: /quang huy/i })).toBeInTheDocument();
 
     // Left swipe (dx = -70 < -50) => PASS (-5) => score 5
     const nextCard = screen.getByTestId('active-swipe-card');
-    fireEvent.pointerDown(nextCard, { clientX: 200, clientY: 100 });
-    fireEvent.pointerUp(nextCard, { clientX: 130, clientY: 100 });
+    firePointer(nextCard, 'pointerdown', { clientX: 200, clientY: 100 });
+    firePointer(nextCard, 'pointerup', { clientX: 130, clientY: 100 });
     expect(screen.getByTestId('swipe-score')).toHaveTextContent('5');
     expect(screen.getByRole('heading', { name: /thu trang/i })).toBeInTheDocument();
   });
